@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Markoweb - Website Development</title>
+  <meta name="description" content="Markoweb - professional custom website development." />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f0f2f5; color: #333; }
+    body.lb-open { overflow: hidden; }
+    header { background-color: #0067b8; color: white; padding: 20px 10px; text-align: center; position: relative; }
+    header h1 { margin: 0; font-size: 2em; }
+    main { max-width: 800px; margin: 40px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); text-align: center; }
+    main h2 { color: #004f8c; }
+    main p { font-size: 1.1em; margin: 20px 0; }
+    .phone { font-size: 1.5em; font-weight: bold; color: #004f8c; margin: 30px 0; }
+    .email { font-size: 1.2em; font-weight: bold; color: #004f8c; margin: -10px 0 30px; word-break: break-word; }
+    .email-addr { user-select: all; }
+    .copy-btn { margin-left: 8px; background: white; color: #004f8c; border: 1px solid #004f8c; border-radius: 4px; padding: 4px 12px; font: inherit; font-size: 0.8em; font-weight: bold; cursor: pointer; transition: background 0.3s ease, color 0.3s ease; }
+    .copy-btn:hover { background: #004f8c; color: white; }
+    .copy-btn:focus-visible { outline: 3px solid #004f8c; outline-offset: 2px; }
+    .copy-status { display: block; min-height: 1.3em; font-size: 0.8em; font-weight: normal; color: #2e7d32; margin-top: 6px; }
+    .btn-contact { display: inline-block; background-color: #004f8c; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-size: 1.2em; transition: background-color 0.3s ease; margin: 10px; }
+    .btn-contact:hover { background-color: #003d6e; }
+    .portfolio { margin: 40px 0; padding: 30px; background: #f8f9fa; border-radius: 8px; }
+    .portfolio h3 { color: #004f8c; margin-bottom: 20px; }
+
+    /* Language switcher */
+    .lang-switch { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; }
+    .lang-btn { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.7); border-radius: 4px; padding: 5px 10px; font-size: 0.9em; font-weight: bold; cursor: pointer; transition: background 0.3s ease, color 0.3s ease; }
+    .lang-btn:hover { background: rgba(255,255,255,0.2); }
+    .lang-btn.active { background: white; color: #0067b8; }
+
+    /* Thumbnail grid */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .thumb { display: block; padding: 0; border: none; background: white; border-radius: 8px; overflow: hidden; cursor: zoom-in; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: transform 0.2s ease, box-shadow 0.2s ease; font: inherit; text-align: center; }
+    .thumb:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.18); }
+    .thumb:focus-visible { outline: 3px solid #004f8c; outline-offset: 2px; }
+    .thumb img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; display: block; background: #f0f2f5; }
+    .thumb span { display: block; padding: 10px; color: #004f8c; font-weight: bold; font-size: 0.95em; }
+    @media (prefers-reduced-motion: reduce) { .thumb { transition: none; } .thumb:hover { transform: none; } }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.88); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; animation: fade 0.25s ease; }
+    .lightbox[hidden] { display: none; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .lightbox { animation: none; } }
+    .lb-figure { margin: 0; max-width: min(900px, 100%); max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .lb-figure img { max-width: 100%; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); object-fit: contain; border-radius: 6px; background: #f0f2f5; display: block; }
+    .lb-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; color: white; }
+    .lb-caption strong { font-size: 1.1em; }
+    .lb-visit { background: white; color: #004f8c; padding: 8px 16px; border-radius: 5px; text-decoration: none; font-weight: bold; }
+    .lb-visit:hover { background: #e6eef7; }
+    .lb-btn { position: absolute; background: rgba(255,255,255,0.15); color: white; border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 1.5em; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .lb-btn:hover { background: rgba(255,255,255,0.3); }
+    .lb-btn:focus-visible, .lb-visit:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .lb-close { top: 12px; right: 12px; }
+    .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 600px) {
+      .lb-prev, .lb-next { top: auto; bottom: 16px; transform: none; }
+      .lb-figure img { max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); }
+    }
+
+    /* Contact form */
+    .contact-form { max-width: 500px; margin: 40px auto 0; text-align: left; }
+    .contact-form h3 { color: #004f8c; text-align: center; margin-bottom: 20px; }
+    .contact-form label { display: block; font-weight: bold; color: #004f8c; margin: 14px 0 6px; }
+    .contact-form input, .contact-form textarea { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; border: 1px solid #c5cdd6; border-radius: 5px; background: #fff; color: #333; }
+    .contact-form textarea { resize: vertical; min-height: 120px; }
+    .contact-form input:focus, .contact-form textarea:focus { outline: 3px solid rgba(0,79,140,0.35); border-color: #004f8c; }
+    .contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .contact-form button[type="submit"] { display: block; width: 100%; margin-top: 20px; background-color: #004f8c; color: white; border: none; padding: 15px 30px; border-radius: 5px; font: inherit; font-size: 1.2em; cursor: pointer; transition: background-color 0.3s ease; }
+    .contact-form button[type="submit"]:hover { background-color: #003d6e; }
+    .contact-form button[type="submit"]:focus-visible { outline: 3px solid #004f8c; outline-offset: 2px; }
+    .contact-form button[type="submit"]:disabled { opacity: 0.65; cursor: wait; }
+    .form-status { min-height: 1.4em; margin: 14px 0 0; text-align: center; font-weight: bold; font-size: 1em; }
+    .form-status.ok { color: #2e7d32; }
+    .form-status.err { color: #c62828; }
+
+    footer { background-color: #0067b8; color: white; padding: 20px 10px; text-align: center; }
+
+    @media (max-width: 480px) {
+      main { margin: 20px 10px; padding: 20px; }
+      .portfolio { padding: 20px 15px; }
+      .lang-switch { position: static; justify-content: center; margin-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="language">
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="sr">SR</button>
+    </div>
+    <h1>Markoweb</h1>
+    <p data-i18n="tagline">Professional custom website development</p>
+  </header>
+
+  <main>
+    <h2 data-i18n="heading">Want a modern and functional website?</h2>
+    <p data-i18n="intro1">Markoweb is here to help you get a website that will make your business stand out and attract clients.</p>
+    <p data-i18n="intro2">Fast, high quality and at an affordable price.</p>
+
+    <div class="portfolio">
+      <h3 data-i18n="portfolio">Check out our work:</h3>
+
+      <div class="gallery" id="gallery">
+        <button type="button" class="thumb" data-href="https://kikice.in.rs" data-name="kikice.in.rs">
+          <img src="https://markoweb.online/kikice-screenshot.webp" alt="Kikice website" width="400" height="300" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23f0f2f5%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%230078d7%22 font-size=%2224%22 font-family=%22Arial%22%3EKikice.in.rs%3C/text%3E%3C/svg%3E'" />
+          <span>kikice.in.rs</span>
+        </button>
+
+        <button type="button" class="thumb" data-href="https://bixi.beauty" data-name="bixi.beauty">
+          <img src="https://markoweb.online/Screenshot_bixi.webp" alt="Bixi Beauty website" width="400" height="300" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23f0f2f5%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%230078d7%22 font-size=%2224%22 font-family=%22Arial%22%3Ebixi.beauty%3C/text%3E%3C/svg%3E'" />
+          <span>bixi.beauty</span>
+        </button>
+
+        <button type="button" class="thumb" data-href="https://www.lazarstojanoski.com" data-name="lazarstojanoski.com">
+          <!-- TODO: preuzmi ovu sliku, konvertuj u .webp i stavi na markoweb.online -->
+          <img src="https://raw.githubusercontent.com/sajtonline/markoweb/main/screenshot-4x3.png" alt="Lazar Stojanovski website" width="400" height="300" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23f0f2f5%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%230078d7%22 font-size=%2224%22 font-family=%22Arial%22%3Elazarstojanoski.com%3C/text%3E%3C/svg%3E'" />
+          <span>lazarstojanoski.com</span>
+        </button>
+
+        <button type="button" class="thumb" data-href="https://izvrnutatortica.art" data-name="izvrnutatortica.art">
+          <img src="https://markoweb.online/izvrnutatortica-screenshot.webp" alt="Izvrnuta Tortica Art website" width="400" height="300" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23f0f2f5%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%230078d7%22 font-size=%2224%22 font-family=%22Arial%22%3Eizvrnutatortica.art%3C/text%3E%3C/svg%3E'" />
+          <span>izvrnutatortica.art</span>
+        </button>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contact-form" action="https://formspree.io/f/xwlbrnrg" method="POST">
+      <h3 data-i18n="formTitle">Send us a message</h3>
+
+      <label for="cf-name" data-i18n="formName">Name</label>
+      <input type="text" id="cf-name" name="name" autocomplete="name" required />
+
+      <label for="cf-email" data-i18n="formEmail">Your email</label>
+      <input type="email" id="cf-email" name="email" autocomplete="email" required />
+
+      <label for="cf-message" data-i18n="formMessage">Message</label>
+      <textarea id="cf-message" name="message" rows="5" required></textarea>
+
+      <!-- Honeypot: ljudi ovo polje ne vide, botovi ga popune -->
+      <div class="hp" aria-hidden="true">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <button type="submit" id="cf-submit" data-i18n="formSend">Send</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="phone">
+      <span data-i18n="call">Call us:</span> <a href="tel:+381601113106" style="color:#004f8c; text-decoration:none;">060 111 3106</a>
+    </div>
+
+    <div class="email">
+      <span data-i18n="email">Email us:</span> <span class="email-addr" id="email-addr">markowebonline@gmail.com</span>
+      <button type="button" class="copy-btn" id="copy-email" data-i18n="copy">Copy</button>
+      <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+    </div>
+
+    <a href="tel:+381601113106" class="btn-contact" data-i18n="contact">Contact us</a>
+  </main>
+
+  <footer>
+    <p data-i18n="footer">© Markoweb. All rights reserved.</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" data-i18n-aria="gallery" aria-label="Portfolio" hidden>
+    <button type="button" class="lb-btn lb-close" id="lb-close" data-i18n-aria="close" aria-label="Close">&#10005;</button>
+    <button type="button" class="lb-btn lb-prev" id="lb-prev" data-i18n-aria="prev" aria-label="Previous image">&#10094;</button>
+    <button type="button" class="lb-btn lb-next" id="lb-next" data-i18n-aria="next" aria-label="Next image">&#10095;</button>
+    <figure class="lb-figure">
+      <img id="lb-img" src="" alt="" />
+      <figcaption class="lb-caption">
+        <strong id="lb-title"></strong>
+        <a id="lb-visit" class="lb-visit" href="#" target="_blank" rel="noopener noreferrer" data-i18n="visit">Visit website</a>
+      </figcaption>
+    </figure>
+  </div>
+
+  <script>
+    /* ===== Translations (English is the default and loads first) ===== */
+    (function() {
+      const translations = {
+        en: {
+          title: 'Markoweb - Website Development',
+          description: 'Markoweb - professional custom website development.',
+          tagline: 'Professional custom website development',
+          heading: 'Want a modern and functional website?',
+          intro1: 'Markoweb is here to help you get a website that will make your business stand out and attract clients.',
+          intro2: 'Fast, high quality and at an affordable price.',
+          portfolio: 'Check out our work:',
+          call: 'Call us:',
+          email: 'Email us:',
+          copy: 'Copy',
+          copied: 'Email copied!',
+          formTitle: 'Send us a message',
+          formName: 'Name',
+          formEmail: 'Your email',
+          formMessage: 'Message',
+          formSend: 'Send',
+          formSending: 'Sending...',
+          formOk: 'Thank you! Your message has been sent.',
+          formErr: 'Something went wrong. Please try again or call us.',
+          contact: 'Contact us',
+          footer: '© Markoweb. All rights reserved.',
+          prev: 'Previous image',
+          next: 'Next image',
+          close: 'Close',
+          visit: 'Visit website',
+          language: 'Language',
+          gallery: 'Portfolio'
+        },
+        sr: {
+          title: 'Markoweb - Pravljenje sajtova',
+          description: 'Markoweb - profesionalno pravljenje sajtova po meri.',
+          tagline: 'Profesionalno pravljenje sajtova po meri',
+          heading: 'Želite moderan i funkcionalan sajt?',
+          intro1: 'Markoweb je tu da vam pomogne da dobijete sajt koji će istaknuti vaš biznis i privući klijente.',
+          intro2: 'Brzo, kvalitetno i po pristupačnoj ceni.',
+          portfolio: 'Pogledajte naše radove:',
+          call: 'Pozovite nas:',
+          email: 'Pišite nam:',
+          copy: 'Kopiraj',
+          copied: 'Mejl je kopiran!',
+          formTitle: 'Pošaljite nam poruku',
+          formName: 'Ime',
+          formEmail: 'Vaš mejl',
+          formMessage: 'Poruka',
+          formSend: 'Pošalji',
+          formSending: 'Šaljem...',
+          formOk: 'Hvala! Vaša poruka je poslata.',
+          formErr: 'Došlo je do greške. Pokušajte ponovo ili nas pozovite.',
+          contact: 'Kontaktirajte nas',
+          footer: '© Markoweb. Sva prava zadržana.',
+          prev: 'Prethodna slika',
+          next: 'Sledeća slika',
+          close: 'Zatvori',
+          visit: 'Poseti sajt',
+          language: 'Jezik',
+          gallery: 'Portfolio'
+        }
+      };
+
+      const DEFAULT_LANG = 'en';
+      window.t = key => (translations[document.documentElement.lang] || translations[DEFAULT_LANG])[key];
+
+      function applyLang(lang) {
+        if (!translations[lang]) lang = DEFAULT_LANG;
+        const t = translations[lang];
+
+        document.documentElement.lang = lang;
+        document.title = t.title;
+        const meta = document.querySelector('meta[name="description"]');
+        if (meta) meta.setAttribute('content', t.description);
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (t[key]) el.textContent = t[key];
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+          const key = el.getAttribute('data-i18n-aria');
+          if (t[key]) el.setAttribute('aria-label', t[key]);
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyLang(btn.dataset.lang);
+          try { localStorage.setItem('markoweb-lang', btn.dataset.lang); } catch (e) {}
+        });
+      });
+
+      let saved = null;
+      try { saved = localStorage.getItem('markoweb-lang'); } catch (e) {}
+      applyLang((saved && translations[saved]) ? saved : DEFAULT_LANG);
+    })();
+
+    /* ===== Lightbox ===== */
+    (function() {
+      const thumbs = Array.from(document.querySelectorAll('#gallery .thumb'));
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbTitle = document.getElementById('lb-title');
+      const lbVisit = document.getElementById('lb-visit');
+      const btnClose = document.getElementById('lb-close');
+      const btnPrev = document.getElementById('lb-prev');
+      const btnNext = document.getElementById('lb-next');
+      let current = 0;
+      let opener = null;
+
+      function show(index) {
+        current = (index + thumbs.length) % thumbs.length;
+        const th = thumbs[current];
+        const img = th.querySelector('img');
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt;
+        lbTitle.textContent = th.dataset.name;
+        lbVisit.href = th.dataset.href;
+      }
+
+      function open(index) {
+        opener = document.activeElement;
+        show(index);
+        lb.hidden = false;
+        document.body.classList.add('lb-open');
+        btnClose.focus();
+      }
+
+      function close() {
+        lb.hidden = true;
+        document.body.classList.remove('lb-open');
+        lbImg.src = '';
+        if (opener) opener.focus();
+      }
+
+      thumbs.forEach((th, i) => th.addEventListener('click', () => open(i)));
+      btnClose.addEventListener('click', close);
+      btnPrev.addEventListener('click', () => show(current - 1));
+      btnNext.addEventListener('click', () => show(current + 1));
+
+      // Click on the dark backdrop closes
+      lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+      // Keyboard: Esc, arrows, and a simple focus trap on Tab
+      document.addEventListener('keydown', e => {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') { close(); return; }
+        if (e.key === 'ArrowLeft') { show(current - 1); return; }
+        if (e.key === 'ArrowRight') { show(current + 1); return; }
+        if (e.key === 'Tab') {
+          const f = [btnClose, btnPrev, btnNext, lbVisit];
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+
+      // Swipe inside the lightbox
+      let startX = 0, startY = 0;
+      lb.addEventListener('touchstart', e => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      lb.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    })();
+    /* ===== Contact form ===== */
+    (function() {
+      const form = document.getElementById('contact-form');
+      const submit = document.getElementById('cf-submit');
+      const status = document.getElementById('form-status');
+
+      function setStatus(key, cls) {
+        status.textContent = window.t(key);
+        status.className = 'form-status ' + cls;
+      }
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        submit.disabled = true;
+        submit.textContent = window.t('formSending');
+        status.textContent = '';
+        status.className = 'form-status';
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) { setStatus('formOk', 'ok'); form.reset(); }
+          else { setStatus('formErr', 'err'); }
+        } catch (err) {
+          setStatus('formErr', 'err');
+        } finally {
+          submit.disabled = false;
+          submit.textContent = window.t('formSend');
+        }
+      });
+    })();
+
+    /* ===== Copy email ===== */
+    (function() {
+      const btn = document.getElementById('copy-email');
+      const addr = document.getElementById('email-addr');
+      const status = document.getElementById('copy-status');
+      let hideTimer;
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      btn.addEventListener('click', async () => {
+        const text = addr.textContent.trim();
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        } catch (e) {
+          ok = fallbackCopy(text);
+        }
+        if (ok) {
+          status.textContent = window.t('copied');
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => { status.textContent = ''; }, 2500);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
